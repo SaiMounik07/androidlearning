@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/constraint_scroll"
+
+        />
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="@dimen/zero_dimen"
+        android:layout_height="@dimen/zero_dimen"
+        android:scaleType="fitStart"
+        android:src="@drawable/bg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+    <ImageView
+        android:layout_width="@dimen/med_dimen"
+        android:layout_height="wrap_content"
+        android:src="@drawable/blibli"
+        android:adjustViewBounds="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3"
+        android:id="@+id/guideline"
+        />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:background="@drawable/custom_shape"
+        android:elevation="@dimen/elevation_text"
+        app:layout_constraintBottom_toBottomOf="@+id/bgImage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/guideline"
+        >
+
+        <EditText
+            android:id="@+id/userfield"
+            android:layout_width="@dimen/high_dimen"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/edittext_top"
+            android:background="@drawable/inputfield"
+            android:hint="@string/login_hint"
+            android:inputType="text"
+            android:padding="@dimen/edittext_padding"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/loginbutton"
+            android:layout_width="@dimen/high_dimen"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_spacing"
+            android:backgroundTint="@color/blibliBlue"
+            android:padding="@dimen/edittext_padding"
+            android:text="@string/login_text"
+            android:textColor="@color/white"
+            app:cornerRadius="@dimen/layout_spacing"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/userfield" />
+
+        <TextView
+            android:id="@+id/loginwith"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/five_dp"
+            android:layout_marginBottom="@dimen/very_low_dimen"
+            android:text="@string/login_others"
+            android:textColor="@color/greyName"
+            android:textSize="@dimen/edittext_padding"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/loginbutton" />
+
+        <ImageView
+            android:id="@+id/applelogo"
+            android:layout_width="43dp"
+            android:layout_height="50dp"
+            android:layout_marginLeft="90dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/white"
+            android:src="@drawable/apple"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/loginwith"
+            android:clickable="true"
+            />
+
+
+        <ImageView
+            android:id="@+id/facebooklogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+
+            android:layout_marginTop="20dp"
+            android:background="@color/white"
+            android:src="@drawable/facebook"
+            app:layout_constraintLeft_toRightOf="@+id/applelogo"
+            app:layout_constraintTop_toBottomOf="@+id/loginwith"
+            android:clickable="true"
+
+            />
+
+        <ImageView
+            android:id="@+id/googlelogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/white"
+            android:src="@drawable/google"
+            app:layout_constraintLeft_toRightOf="@+id/facebooklogo"
+            app:layout_constraintTop_toBottomOf="@+id/loginwith"
+            android:clickable="true"
+            />
+
+        <TextView
+            android:id="@+id/signuptext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="Belum punya akun?"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintLeft_toLeftOf="@id/signuplink"
+            app:layout_constraintTop_toBottomOf="@+id/googlelogo"
+            android:layout_marginLeft="90dp"/>
+
+        <TextView
+            android:id="@+id/signuplink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="128dp"
+            android:text="Daftar,yuk!"
+            android:textColor="@color/blibliBlue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintLeft_toRightOf="@id/signuptext"
+            app:layout_constraintTop_toBottomOf="@+id/googlelogo"
+
+            />
+        <TextView
+            android:layout_width="400dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="110dp"
+            android:text="   Dengan log in, kamu menyetujui Kebijakan Privasi dan Syarat and Ketentuan Blibli Tiket"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/signuplink"
+            android:textSize="14dp"
+            android:textAlignment="center"
+            android:id="@+id/tnc"
+            />
+
+        <ImageView
+            android:id="@+id/tiket"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/tiket"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
